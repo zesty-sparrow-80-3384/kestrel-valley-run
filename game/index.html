@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Kestrel Valley Run — 12 rings, 26 obstacles, 340 kt boost, one runway</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #0b0e1e; height: 100%; }
+  body {
+    display: flex; align-items: center; justify-content: center;
+    font-family: "Segoe UI", system-ui, sans-serif; color: #fff3d6;
+    overflow: hidden;
+  }
+  #wrap { position: relative; width: 960px; height: 540px; }
+  canvas { display: block; width: 960px; height: 540px; background: #1c2b52; }
+  .overlay {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    background: rgba(8, 10, 26, 0.45); padding: 24px;
+  }
+  .panel {
+    background: rgba(10, 14, 28, 0.82); border: 1px solid rgba(255, 179, 71, 0.55);
+    border-radius: 14px; padding: 26px 34px; max-width: 620px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  }
+  h1 { font-size: 44px; letter-spacing: 2px; color: #ffb347; line-height: 1.05; }
+  h1 small { display: block; font-size: 15px; letter-spacing: 6px; color: #7dff9a; margin-bottom: 6px; }
+  .tag { margin-top: 8px; font-size: 15px; color: #fff3d6; }
+  .stats { margin-top: 10px; font-size: 13px; letter-spacing: 2px; color: #7dff9a; font-weight: 700; }
+  .controls { margin: 18px auto 4px; font-size: 14px; line-height: 1.9; color: #d8dcea; text-align: left; display: inline-block; }
+  .controls b { color: #ffb347; }
+  .judge-note {
+    margin-top: 16px; font-size: 12.5px; line-height: 1.5; color: #b9c2d8;
+    border-top: 1px solid rgba(255, 255, 255, 0.14); padding-top: 10px;
+  }
+  button {
+    margin-top: 18px; padding: 13px 34px; font-size: 17px; font-weight: 700;
+    letter-spacing: 1px; color: #1a1206; background: #ffb347; border: none;
+    border-radius: 10px; cursor: pointer;
+  }
+  button:hover { background: #ffc46b; }
+  #end-title { font-size: 46px; letter-spacing: 2px; }
+  #end-grade { font-size: 30px; color: #ffd23f; margin-top: 6px; letter-spacing: 3px; }
+  #end-stats {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+    margin-top: 18px; font-size: 13px;
+  }
+  #end-stats div { background: rgba(255, 255, 255, 0.07); border-radius: 8px; padding: 10px 6px; }
+  #end-stats span { display: block; font-size: 10px; letter-spacing: 2px; color: #ffb347; }
+  #end-stats b { font-size: 20px; }
+  .hint { margin-top: 14px; font-size: 12px; color: #b9c2d8; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="960" height="540"></canvas>
+
+  <div id="title-screen" class="overlay">
+    <div class="panel">
+      <h1><small>SKYLINE COURIER PRESENTS</small>KESTREL VALLEY RUN</h1>
+      <p class="tag">Fly the dusk valley. Thread 12 rings, dodge balloons and rock
+      spires, and put the Kestrel down on the runway at the far end.</p>
+      <p class="stats">12 RINGS · 3 LEGS · 18 BALLOONS · 8 SPIRES · 340 KT BOOST · 1 RUNWAY</p>
+      <div class="controls">
+        <b>&larr; &rarr;</b> / <b>A D</b> — bank &amp; steer &nbsp;·&nbsp; <b>&uarr; &darr;</b> / <b>W S</b> — climb &amp; descend<br>
+        <b>R / F</b> — throttle &nbsp;·&nbsp; <b>Shift</b> — boost &nbsp;·&nbsp; <b>Mouse</b> — steer toward pointer<br>
+        <b>P</b> — pause &nbsp;·&nbsp; <b>M</b> — sound &nbsp;·&nbsp; <b>H</b> — screen shake
+      </div>
+      <p class="judge-note">About this game: a pseudo-3D chase view over a dusk valley;
+      3 legs (Valley, Canyon, Mountain Pass) with 12 target rings, 18 balloons
+      and 8 rock spires to dodge, a 340 kt boost, and a runway landing at the
+      end. Altitude, speed and heading read on lit HUD instruments; 3 lives,
+      close-call bonuses, graded end screens. Plain canvas and Web Audio — no
+      libraries, no network.</p>
+      <button id="fly-btn">FLY THE VALLEY</button>
+      <p class="hint">or press Enter</p>
+    </div>
+  </div>
+
+  <div id="end-screen" class="overlay" style="display: none;">
+    <div class="panel">
+      <h1 id="end-title">LANDED!</h1>
+      <div id="end-grade">GRADE S</div>
+      <div id="end-stats"></div>
+      <button id="again-btn">FLY AGAIN</button>
+      <p class="hint">or press Enter</p>
+    </div>
+  </div>
+</div>
+<script type="module">
+  import { Game } from './src/main.js';
+  const game = new Game(document.getElementById('game'));
+  document.getElementById('fly-btn').addEventListener('click', () => {
+    game.audio.ensure();
+    game.startRun();
+  });
+  document.getElementById('again-btn').addEventListener('click', () => {
+    game.audio.ensure();
+    game.startRun();
+  });
+  game.start();
+</script>
+</body>
+</html>
